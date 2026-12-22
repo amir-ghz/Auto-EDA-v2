@@ -14,7 +14,7 @@ export ADDITIONAL_GDS  = $(PE_DIR)/pe.gds
 export SYNTH_BLACKBOXES = pe
 
 CHIP_PITCH ?= 172
-CHIP_DIE   ?= 2500
+CHIP_DIE   ?= 2480
 CHIP_DENS  ?= 0.35
 export CHIP_PITCH
 export DIE_AREA        = 0 0 $(CHIP_DIE) $(CHIP_DIE)
@@ -31,3 +31,4 @@ export MIN_ROUTING_LAYER   = metal2
 export MAX_ROUTING_LAYER   = metal10
 export TNS_END_PERCENT     = 100
 export GDS_ALLOW_EMPTY     = fakeram.*
+export HOLD_SLACK_MARGIN   = 0.04

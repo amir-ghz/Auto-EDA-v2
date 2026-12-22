@@ -12,3 +12,6 @@ for each script: name, what it does, which stage uses it.
 | `synth.sh` | yosys synthesis of one module on nangate45, stat + latch check | 02 |
 | `orfs.sh` | run one ORFS make target with its own WORK_HOME, NUM_CORES; logs make_<target>.log, runs.txt | 03, 04 |
 | `orfs_metrics.py` | key metrics of one ORFS run from its logs/*.json (die, util, WNS, hold, DRC, power) | 03, 04, 05 |
+| `render_gds.py` | KLayout batch render of a GDS to PNG (layer colours from the platform .lyp) | 05 |
+| `signoff.tcl` | OpenROAD script: reload final odb+sdc+spef, recompute areas, macro counts, WNS/TNS/hold, power | 05 |
+| `make_metrics.py` | build stage-05 metrics.json from signoff JSONs, route JSONs, targets.json, test results (scaled values labeled) | 05 |

@@ -34,3 +34,4 @@
 2026-12-22T11:28:36-05:00 | tool_run | PE trial t13 die 150x150, routing metal2-metal6, power pins metal6; generate_abstract; /home/user/amir/Auto-EDA-v2/work/orfs/pe_t13; 16 cores; pid 3115343
 2026-12-22T11:32:21-05:00 | decision | chose t12 140x140 (metal2-metal6, power pins metal6): 0 DRC, WNS +1.875 ns, hold +0.0018 ns; output/pe replaced with t12 abstract
 2026-12-22T11:32:21-05:00 | stage_end | revisit done; output/pe = t12 (pe.lef OBS metal1-6, pins metal6)
+2026-12-22T12:12:29-05:00 | tool_run | extra check: ORFS 'make drc' (KLayout FreePDK45.lydrc) on PE t12, 8 cores requested, single-threaded deck; killed by my 1800 s timeout before finishing (no 6_drc.lyrdb). Not an acceptance item; reported as not checked in stage 05

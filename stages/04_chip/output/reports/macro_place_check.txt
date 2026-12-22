@@ -1,0 +1,1 @@
+macro_place.tcl: placed 168 PE and 27 GLB macros (pitch 172, array origin y 361.2)

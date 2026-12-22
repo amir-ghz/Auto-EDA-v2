@@ -27,3 +27,7 @@ Failures solved in this workspace. Append one entry per failure, three lines at 
 ### [ERROR PDN-0006] VDD on metal5 is blocked by obstructions on metal6 for <macro> (chip floorplan)
 - Cause: nangate45 platform config.mk hard-sets MAX_ROUTING_LAYER = metal10 after the design config, so a block's cap is ignored (GRT log: "Max routing layer: metal10").
 - Fix: `override export MAX_ROUTING_LAYER = metal5` in the block config.mk; check the GRT log line and the OBS layers in the abstract LEF.
+
+### hold violation count > 0 after 6_report (chip), although CTS/GRT reported hold met
+- Cause: hold repair runs on estimated parasitics with 0 margin; final SPEF shifts short GIN->PE-macro paths by ~20 ps (macro model hold 0.14 ns).
+- Fix: HOLD_SLACK_MARGIN = 0.04 in the chip config.mk (0.1 hit RSZ-0060 max buffer count with 19k buffers).
