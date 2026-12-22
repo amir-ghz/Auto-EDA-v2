@@ -36,3 +36,4 @@
 2026-12-22T11:32:21-05:00 | stage_end | revisit done; output/pe = t12 (pe.lef OBS metal1-6, pins metal6)
 2026-12-22T12:12:29-05:00 | tool_run | extra check: ORFS 'make drc' (KLayout FreePDK45.lydrc) on PE t12, 8 cores requested, single-threaded deck; killed by my 1800 s timeout before finishing (no 6_drc.lyrdb). Not an acceptance item; reported as not checked in stage 05
 2026-12-22T12:33:24-05:00 | decision | stopped orphaned KLayout DRC process pid 3205758 (checked with ps; child of the timed-out make drc run, still single-threaded on PE GDS after 57 min)
+2026-12-22T12:33:35-05:00 | decision | pid 3205758 ignored SIGTERM; stopped with SIGKILL (same explicit PID)
