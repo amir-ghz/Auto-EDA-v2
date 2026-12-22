@@ -2,7 +2,7 @@
 
 Clean-room RTL re-implementation of MIT Eyeriss (JSSC 2017) taken to a routed layout on the
 open nangate45 kit (FreePDK45 + Nangate cells, fakeram45 SRAM models), and compared with the
-published 65 nm chip. Final chip run: `work/orfs/chip_cE` (merged GDS `results/nangate45/eyeriss/base/6_final.gds`).
+published 65 nm chip. Final chip run: `work/orfs/chip_cG` (merged GDS `results/nangate45/eyeriss/base/6_final.gds`).
 
 All measured numbers were re-read in this stage from the final databases by `tools/signoff.tcl`
 (OpenROAD: 6_final.odb + 6_final.sdc + 6_final.spef + liberty), written to `signoff/chip.json` and
@@ -25,19 +25,19 @@ Published, measured (45 nm) and scaled values are kept in separate columns. Scal
 
 | metric | published (65 nm) | measured, this build (45 nm) | scaled to 65 nm | source of measured value |
 |---|---|---|---|---|
-| logic size | 1,852 k NAND2-eq | **2,627 k NAND2-eq** (post-route std cells, 2,096,639 µm²); 2,369 k at synthesis | – (gate counts are node-independent) | 168 x pe + top; NAND2_X1 = 0.798 µm²; synthesis: stages/02_rtl/output/synth.md |
+| logic size | 1,852 k NAND2-eq | **2,645 k NAND2-eq** (post-route std cells, 2,110,569 µm²); 2,369 k at synthesis | – (gate counts are node-independent) | 168 x pe + top; NAND2_X1 = 0.798 µm²; synthesis: stages/02_rtl/output/synth.md |
 | core area | 12.25 mm² (3.5 × 3.5 mm) | **6.047 mm²** (2459.9 × 2458.4 µm) | **12.62 mm² (scaled)** | stages/05_signoff/output/signoff/chip.json |
 | die area | 16.0 mm² (4.0 × 4.0 mm, with I/O pads) | 6.150 mm² (2480 × 2480 µm, no pads) | 12.83 mm² (scaled; no pads, not comparable) | stages/05_signoff/output/signoff/chip.json |
-| clock | 200 MHz | **200 MHz met**: setup WNS +2.264 ns, TNS 0.0, hold WS +0.0097 ns at 5.0 ns (typical corner) | – | stages/05_signoff/output/signoff/chip.json |
-| max clock implied by WNS | – | 365 MHz (1000 / (5.0 − WNS); not re-run at that clock) | – | stages/05_signoff/output/signoff/chip.json (1000 / (5.0 - WNS)) |
-| power | 278 mW (measured silicon, 1.0 V, 200 MHz, AlexNet CONV) | 826 mW **indicative estimate only** (see below) | – | signoff/chip.json.power.txt + 168 × signoff/pe.json.power.txt |
+| clock | 200 MHz | **200 MHz met**: setup WNS +2.273 ns, TNS 0.0, hold WS +0.0097 ns at 5.0 ns (typical corner) | – | stages/05_signoff/output/signoff/chip.json |
+| max clock implied by WNS | – | 367 MHz (1000 / (5.0 − WNS); not re-run at that clock) | – | stages/05_signoff/output/signoff/chip.json (1000 / (5.0 - WNS)) |
+| power | 278 mW (measured silicon, 1.0 V, 200 MHz, AlexNet CONV) | 827 mW **indicative estimate only** (see below) | – | signoff/chip.json.power.txt + 168 × signoff/pe.json.power.txt |
 | PEs | 168 (12 × 14) | 168 PE macros (12 × 14) | – | stages/05_signoff/output/signoff/chip.json |
 | GLB | 108 KB in 27 banks | 27 × fakeram45_512x64 = 108 KB | – | stages/05_signoff/output/signoff/chip.json |
 | peak throughput | 168 MAC/cycle = 33.6 GMAC/s at 200 MHz | 168 MAC/cycle by construction (one MAC per PE) = 33.6 GMAC/s at the met 200 MHz | – | RTL (rtl/pe.v); timing above |
 
-Power: the chip-level analysis (104.8 mW: top-level logic, clock tree, 27 GLB SRAMs) cannot see
+Power: the chip-level analysis (105.8 mW: top-level logic, clock tree, 27 GLB SRAMs) cannot see
 inside the PE macros, because the PE abstract (`pe_typ.lib`, from `write_timing_model`) has no power
-data. Each PE was analysed in its own run (4.29 mW incl. its SRAM). The total 826 mW = 104.8 + 168 × 4.29
+data. Each PE was analysed in its own run (4.29 mW incl. its SRAM). The total 827 mW = 105.8 + 168 × 4.29
 uses OpenSTA's default switching activity at the 1.1 V typical corner, not a workload, and fakeram
 SRAM power models. It is an indicative post-route estimate and is not a match to the measured silicon.
 
@@ -48,8 +48,8 @@ SRAM power models. It is an indicative post-route estimate and is not a match to
 | A1 | bit-exact simulation vs golden model: multi-channel 2-D conv with RLC, multicast by row/col ID, RS reuse, zero gating | **met** | 50/50 tests pass bit for bit (`stages/02_rtl/output/sim/regress_results.txt`, `verify.md`): 4 unit tests, 6 named layers incl. L1 (8 channels, 12 × 14 PEs, 4 passes, 28,704 zero-gated MACs counted and matched), 40 random layers |
 | A2a | PE hardened once as a macro | **met** | `stages/03_blocks/output/pe/` (pe.lef, pe_typ.lib, pe.gds): 0 routed DRC, setup WNS +1.875 ns, hold +0.0018 ns (`signoff/pe.json`) |
 | A2b | chip with all PEs and GLB banks routed, 0 detailed-router DRC violations | **met** | 168 PE + 27 GLB macros; detailed-route DRC = 0 (`signoff/chip_5_2_route.json`); routed DRC report empty |
-| A2c | WNS ≥ 0 at 5.0 ns | **met** | setup WNS +2.264 ns, TNS 0.0 (`signoff/chip.json`, recomputed from SPEF) |
-| A3a | logic size in NAND2-eq measured at 45 nm | **met** | 2,627 k NAND2-eq post-route (168 × 11,956.4 µm² PE + 87,964.1 µm² top, / 0.798 µm²) |
+| A2c | WNS ≥ 0 at 5.0 ns | **met** | setup WNS +2.273 ns, TNS 0.0 (`signoff/chip.json`, recomputed from SPEF) |
+| A3a | logic size in NAND2-eq measured at 45 nm | **met** | 2,645 k NAND2-eq post-route (168 × 11,956.4 µm² PE + 101,893.7 µm² top, / 0.798 µm²) |
 | A3b | core area at 45 nm; scaled value labeled with formula | **met** | 6.047 mm² measured; 12.62 mm² scaled = × (65/45)² |
 | A4 | power only as an indicative post-route estimate | **met** | reported as indicative, with method and limits above |
 
@@ -58,9 +58,10 @@ SRAM power models. It is an indicative post-route estimate and is not a match to
 - Hold: worst hold slack +0.0097 ns with SPEF (0 violations) after the hold-margin fix in stage 04.
 - Antenna: 0 pin and 0 net violations (`5_2_route.log`, ANT-0001/0002).
 - IR drop (ORFS static analysis, `stages/04_chip/output/reports/6_report.json`): worst VDD drop 3.5 mV, worst VSS rise 4.0 mV at 1.1 V.
-- Electrical rules: 99 max-capacitance and 1 max-slew violations remain (`signoff/drv.txt`), all on the
-  quasi-static `cfg_*` broadcast nets (buffers driving 14–19 PE pins). Timing passes, but those delays are
-  extrapolated beyond the library tables.
+- Electrical rules: 0 max-capacitance and 0 max-slew violations with SPEF (`signoff/drv.txt`, OpenSTA
+  `report_check_types` + violation counts). The first final run (cE) had 99 max-cap and 1 max-slew
+  violations on the `cfg_*` broadcast nets; they were removed by a second post-global-route repair pass
+  (`stages/04_chip/output/config/post_grt_repair.tcl`, trial cG).
 - Achieved throughput on the test layers is far below peak: L1 runs 56,448 MACs in 4,319 cycles = 13.1 MAC/cycle,
   because the ifmap GIN in this design delivers one value per cycle and the test layers are small (few
   filters per PE). The published chip's throughput on AlexNet is not reproduced or claimed here.

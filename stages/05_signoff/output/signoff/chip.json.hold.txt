@@ -19,7 +19,7 @@ Path Type: min
    0.03    0.23 ^ delaybuf_4_clk/Z (CLKBUF_X3)
    0.03    0.25 ^ delaybuf_5_clk/Z (CLKBUF_X3)
    0.03    0.28 ^ delaybuf_6_clk/Z (CLKBUF_X3)
-   0.04    0.31 ^ delaybuf_7_clk/Z (CLKBUF_X3)
+   0.04    0.32 ^ delaybuf_7_clk/Z (CLKBUF_X3)
    0.04    0.35 ^ clkbuf_regs_0_clk/Z (CLKBUF_X3)
    0.04    0.40 ^ clkbuf_0_clk_regs/Z (CLKBUF_X3)
    0.05    0.45 ^ clkbuf_1_1_0_clk_regs/Z (CLKBUF_X3)
@@ -27,17 +27,17 @@ Path Type: min
    0.05    0.55 ^ clkbuf_2_3_0_clk_regs/Z (CLKBUF_X3)
    0.06    0.61 ^ clkbuf_2_3_1_clk_regs/Z (CLKBUF_X3)
    0.05    0.66 ^ clkbuf_3_7_0_clk_regs/Z (CLKBUF_X3)
-   0.05    0.71 ^ clkbuf_4_14_0_clk_regs/Z (CLKBUF_X3)
+   0.05    0.72 ^ clkbuf_4_14_0_clk_regs/Z (CLKBUF_X3)
    0.05    0.76 ^ clkbuf_6_56_0_clk_regs/Z (CLKBUF_X3)
    0.05    0.81 ^ clkbuf_7_113__f_clk_regs/Z (CLKBUF_X3)
    0.04    0.85 ^ clkbuf_leaf_449_clk_regs/Z (CLKBUF_X3)
    0.00    0.85 ^ u_gin_p.g_x[6].u_xf.mem[1][14]$_DFFE_PP_/CK (DFF_X1)
-   0.09    0.94 ^ u_gin_p.g_x[6].u_xf.mem[1][14]$_DFFE_PP_/Q (DFF_X1)
+   0.09    0.95 ^ u_gin_p.g_x[6].u_xf.mem[1][14]$_DFFE_PP_/Q (DFF_X1)
    0.05    0.99 ^ _41326_/Z (MUX2_X1)
    0.03    1.03 v _41327_/ZN (NAND2_X4)
-   0.04    1.06 ^ _41532_/ZN (OAI21_X1)
-   0.00    1.06 ^ u_arr.g_r[6].g_c[5].u_pe/pin_data[14] (pe)
-           1.06   data arrival time
+   0.04    1.07 ^ _41532_/ZN (OAI21_X1)
+   0.00    1.07 ^ u_arr.g_r[6].g_c[5].u_pe/pin_data[14] (pe)
+           1.07   data arrival time
 
    0.00    0.00   clock clk (rise edge)
    0.00    0.00   clock source latency
@@ -46,23 +46,23 @@ Path Type: min
    0.05    0.08 ^ wire29525/Z (BUF_X16)
    0.05    0.13 ^ wire29524/Z (BUF_X8)
    0.07    0.20 ^ clkbuf_0_clk/Z (CLKBUF_X3)
-   0.08    0.29 ^ clkbuf_1_0_0_clk/Z (CLKBUF_X3)
-   0.06    0.34 ^ clkbuf_1_0_1_clk/Z (CLKBUF_X3)
-   0.06    0.40 ^ clkbuf_2_1_0_clk/Z (CLKBUF_X3)
+   0.09    0.29 ^ clkbuf_1_0_0_clk/Z (CLKBUF_X3)
+   0.06    0.35 ^ clkbuf_1_0_1_clk/Z (CLKBUF_X3)
+   0.06    0.41 ^ clkbuf_2_1_0_clk/Z (CLKBUF_X3)
    0.05    0.46 ^ clkbuf_2_1_1_clk/Z (CLKBUF_X3)
    0.07    0.53 ^ clkbuf_2_1_2_clk/Z (CLKBUF_X3)
-   0.10    0.62 ^ clkbuf_3_3_0_clk/Z (CLKBUF_X3)
+   0.10    0.63 ^ clkbuf_3_3_0_clk/Z (CLKBUF_X3)
    0.04    0.66 ^ max_length29554/Z (BUF_X16)
-   0.04    0.70 ^ wire29553/Z (BUF_X8)
-   0.10    0.80 ^ clkbuf_leaf_35_clk/Z (CLKBUF_X3)
+   0.04    0.71 ^ wire29553/Z (BUF_X8)
+   0.10    0.81 ^ clkbuf_leaf_35_clk/Z (CLKBUF_X3)
    0.00    0.81 ^ u_arr.g_r[6].g_c[5].u_pe/clk (pe)
    0.10    0.91   clock uncertainty
    0.00    0.91   clock reconvergence pessimism
-   0.14    1.05   library hold time
-           1.05   data required time
+   0.14    1.06   library hold time
+           1.06   data required time
 ---------------------------------------------------------
-           1.05   data required time
-          -1.06   data arrival time
+           1.06   data required time
+          -1.07   data arrival time
 ---------------------------------------------------------
            0.01   slack (MET)
 

@@ -1,0 +1,44 @@
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+place20423/Z                            0.20    0.30   -0.10 (VIOLATED)
+place23703/Z                            0.20    0.29   -0.09 (VIOLATED)
+_59522_/ZN                              0.20    0.28   -0.08 (VIOLATED)
+place24440/Z                            0.20    0.21   -0.01 (VIOLATED)
+place22222/Z                            0.20    0.20   -0.00 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+place23703/Z                          121.15  263.19 -142.03 (VIOLATED)
+
+_59522_/ZN                            120.85  255.42 -134.57 (VIOLATED)
+
+place20423/Z                           60.65  134.55  -73.89 (VIOLATED)
+
+place22222/Z                          121.15  181.43  -60.27 (VIOLATED)
+
+place24440/Z                           60.65   94.09  -33.43 (VIOLATED)
+
+place20981/Z                          121.15  143.33  -22.18 (VIOLATED)
+
+place23751/Z                           60.65   77.09  -16.44 (VIOLATED)
+
+place23580/Z                           60.65   72.07  -11.41 (VIOLATED)
+
+wire42445/Z                           242.31  251.44   -9.13 (VIOLATED)
+
+wire40130/Z                           242.31  247.85   -5.54 (VIOLATED)
+
+wire39947/Z                           242.31  247.75   -5.44 (VIOLATED)
+
+wire37332/Z                           242.31  247.37   -5.06 (VIOLATED)
+
+place19705/Z                          121.15  125.83   -4.68 (VIOLATED)
+
+wire39945/Z                           242.31  244.21   -1.90 (VIOLATED)
+
+wire37798/Z                           242.31  244.10   -1.79 (VIOLATED)
+

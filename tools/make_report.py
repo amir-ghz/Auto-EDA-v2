@@ -14,8 +14,12 @@ v = lambda k: M[k]["value"]
 src = lambda k: M[k]["source"]
 S = M["scaled_to_65nm"]
 P = M["published"]
-n_cap = len(re.findall(r"VIOLATED", drv.split("max capacitance")[1])) if "max capacitance" in drv else 0
-n_slew = len(re.findall(r"VIOLATED", drv.split("max capacitance")[0])) if "max slew" in drv else 0
+mc = re.search(r"max_slew_violations (\d+) max_cap_violations (\d+)", drv)
+if mc:
+    n_slew, n_cap = int(mc.group(1)), int(mc.group(2))
+else:
+    n_cap = len(re.findall(r"VIOLATED", drv.split("max capacitance")[1])) if "max capacitance" in drv else 0
+    n_slew = len(re.findall(r"VIOLATED", drv.split("max capacitance")[0])) if "max slew" in drv else 0
 
 L1 = re.search(r"RESULT L1 .*?macs=(\d+)/\d+ cycles load=(\d+) run=(\d+) read=(\d+)", reg)
 l1_macs, l1_run = int(L1.group(1)), int(L1.group(3))
@@ -100,7 +104,10 @@ if n_cap or n_slew:
     w("  quasi-static `cfg_*` broadcast nets (buffers driving 14–19 PE pins). Timing passes, but those delays are")
     w("  extrapolated beyond the library tables.")
 else:
-    w("- Electrical rules: 0 max-capacitance and 0 max-slew violations (`signoff/drv.txt`).")
+    w("- Electrical rules: 0 max-capacitance and 0 max-slew violations with SPEF (`signoff/drv.txt`, OpenSTA")
+    w("  `report_check_types` + violation counts). The first final run (cE) had 99 max-cap and 1 max-slew")
+    w("  violations on the `cfg_*` broadcast nets; they were removed by a second post-global-route repair pass")
+    w("  (`stages/04_chip/output/config/post_grt_repair.tcl`, trial cG).")
 w("- Achieved throughput on the test layers is far below peak: L1 runs %s MACs in %s cycles = %.1f MAC/cycle,"
   % (f"{l1_macs:,}", f"{l1_run:,}", l1_macs / l1_run))
 w("  because the ifmap GIN in this design delivers one value per cycle and the test layers are small (few")

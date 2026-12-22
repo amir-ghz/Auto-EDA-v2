@@ -34,4 +34,4 @@ Failures solved in this workspace. Append one entry per failure, three lines at 
 
 ### finish__timing__drv__max_cap > 0 on long broadcast nets to many macros (chip)
 - Cause: post-GRT repair_design leaves some (28 here); detailed-route SPEF raises it (99). CAP_MARGIN/SLEW_MARGIN 25 made it worse (129).
-- Fix: not solved in-flow. Next time: register static broadcasts per row with (* keep *) so yosys does not merge them, or run a post-route ECO.
+- Fix: POST_GLOBAL_ROUTE_TCL second pass `repair_design -max_wire_length 400 -cap_margin 40 -slew_margin 20`, hold repair, DPL, incremental GRT (stages/04_chip/output/config/post_grt_repair.tcl): 0/0 DRVs.

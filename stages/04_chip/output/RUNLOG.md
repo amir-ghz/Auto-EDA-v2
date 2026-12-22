@@ -37,3 +37,12 @@
 2026-12-22T12:18:18-05:00 | tool_run | trial cF from 3_4: tools/orfs.sh finish CAP_MARGIN=25 SLEW_MARGIN=25, work/orfs/chip_cF, 32 cores, pid 3569840
 2026-12-22T12:32:41-05:00 | tool_run | trial cF (from 3_4, CAP_MARGIN 25, SLEW_MARGIN 25, hold margin 0.04) finish rc=0, 824 s wall, 32 cores: DRC 0, setup +2.295 ns, hold +0.027 ns, max_cap DRV 129, max_slew 1 (worse than cE: 99/1)
 2026-12-22T12:32:41-05:00 | decision | keep cE as final: cF did not remove the cfg-net max-cap DRVs (GRT repair leaves 28, detailed-route SPEF raises to 99-129); a post-route ECO is outside the ORFS flow; residual DRVs reported in stage 05
+2026-12-22T12:55:39-05:00 | human | asked: fix the max-cap violations on the cfg broadcast nets; then say when to compare with the user's previous designs once all is finalized
+2026-12-22T12:57:49-05:00 | decision | diagnosis: violating cfg nets (e.g. net36073, 20 pins) are created by ORFS's post-GRT repair_design and already exceed 242 fF under its own estimate (359 fF); detailed-route SPEF adds ~35% (493 fF). Fix attempt: extra repair_design pass in POST_GLOBAL_ROUTE_TCL with -max_wire_length and -cap_margin, then hold repair, DPL, incremental GRT
+2026-12-22T12:57:53-05:00 | tool_run | trial cG (cE post-CTS state + post_grt_repair max_wire_length 400, cap_margin 40, slew_margin 20): tools/orfs.sh finish, work/orfs/chip_cG, 32 cores, pid 3874959
+2026-12-22T12:57:57-05:00 | tool_run | trial cH (cE post-CTS state + post_grt_repair max_wire_length 250, cap_margin 40, slew_margin 20): tools/orfs.sh finish, work/orfs/chip_cH, 32 cores, pid 3879080
+2026-12-22T12:58:01-05:00 | tool_run | trial cI (cE post-CTS state + post_grt_repair max_wire_length 300, cap_margin 50, slew_margin 30): tools/orfs.sh finish, work/orfs/chip_cI, 32 cores, pid 3882953
+2026-12-22T13:13:27-05:00 | tool_run | trial cG (max_wire_length 400, cap_margin 40, slew_margin 20) finish rc=0, 912 s wall (GRT->GDS), 32 cores: DRC 0, setup +2.273 ns, hold +0.0097 ns, max_cap 0, max_slew 0 (6_report.json); 7,566 extra buffers
+2026-12-22T13:13:27-05:00 | decision | adopt cG; post_grt_repair.tcl (400 um / 40 % / 20 %) added to config.mk as POST_GLOBAL_ROUTE_TCL
+2026-12-22T13:17:44-05:00 | tool_run | trials cH (250 um/40/20) and cI (300 um/50/30): finish rc=0, 1123 s / 1167 s, 32 cores each; both DRC 0, timing met, max_cap 0, max_slew 0, but 17,166 / 14,787 repair buffers vs cG 7,566
+2026-12-22T13:17:44-05:00 | stage_end | revisit done: final chip = cG (work/orfs/chip_cG), 0 DRC, setup +2.273 ns, hold +0.0097 ns, 0 max-cap, 0 max-slew; reports/ refreshed

@@ -32,3 +32,6 @@ export MAX_ROUTING_LAYER   = metal10
 export TNS_END_PERCENT     = 100
 export GDS_ALLOW_EMPTY     = fakeram.*
 export HOLD_SLACK_MARGIN   = 0.04
+# Second electrical-repair pass after global routing: removes max-cap/max-slew DRVs on the long
+# cfg_* broadcast nets (stage 05 finding; trial cG). Values fixed in the script: 400 um / 40 % / 20 %.
+export POST_GLOBAL_ROUTE_TCL = $(CHIP_DIR)/post_grt_repair.tcl

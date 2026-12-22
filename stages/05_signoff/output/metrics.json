@@ -49,7 +49,7 @@
   "source": "stages/05_signoff/output/signoff/pe.json (post-route std cells incl. buffers; no tap, no fill)"
  },
  "top_stdcell_area_um2": {
-  "value": 87964.1,
+  "value": 101893.7,
   "unit": "um2",
   "source": "stages/05_signoff/output/signoff/chip.json (post-route std cells outside PEs incl. CTS/hold buffers; no tap, no fill)"
  },
@@ -59,7 +59,7 @@
   "source": "168 x pe tap + chip tap (physical-only, not counted as logic)"
  },
  "logic_area_um2": {
-  "value": 2096639.3,
+  "value": 2110568.9,
   "unit": "um2 (45 nm)",
   "source": "168 x pe + top"
  },
@@ -69,12 +69,12 @@
   "source": "stages/05_signoff/output/signoff/chip.json (NAND2_X1 master)"
  },
  "logic_kgates_nand2": {
-  "value": 2627.367543859649,
+  "value": 2644.8231829573933,
   "unit": "k NAND2-eq",
   "source": "logic_area / NAND2_X1 area"
  },
  "chip_setup_wns_ns": {
-  "value": 2.2636,
+  "value": 2.2732,
   "unit": "ns at 5.0 ns clock",
   "source": "stages/05_signoff/output/signoff/chip.json"
  },
@@ -89,7 +89,7 @@
   "source": "stages/05_signoff/output/signoff/chip.json"
  },
  "chip_fmax_mhz": {
-  "value": 365.4,
+  "value": 366.7,
   "unit": "MHz",
   "source": "stages/05_signoff/output/signoff/chip.json (1000 / (5.0 - WNS))"
  },
@@ -114,7 +114,7 @@
   "source": "stages/05_signoff/output/signoff/pe_5_2_route.json"
  },
  "chip_power_mw_indicative": {
-  "value": 104.82600000000001,
+  "value": 105.825,
   "unit": "mW, indicative only",
   "source": "stages/05_signoff/output/signoff/chip.json.power.txt (OpenSTA, default activity, typical corner 1.1 V)"
  },
@@ -124,7 +124,7 @@
   "source": "stages/05_signoff/output/signoff/pe.json.power.txt (one PE incl. its SRAM, default activity)"
  },
  "chip_plus_pe_power_mw_indicative": {
-  "value": 826.2180000000001,
+  "value": 827.2170000000001,
   "unit": "mW, indicative only, default activity, 1.1 V typical",
   "source": "chip top level + 168 x PE (the PE timing model has no power data, so the chip run excludes PE power)"
  },
@@ -140,7 +140,7 @@
   "formula": "A65 = A45 x (65/45)^2 = A45 x 2.0864",
   "core_area_mm2_scaled": 12.617606556790124,
   "die_area_mm2_scaled": 12.832316049382717,
-  "logic_area_mm2_scaled": 4.374469650617284
+  "logic_area_mm2_scaled": 4.403532643209877
  },
  "published": {
   "logic_kgates_nand2": 1852,
