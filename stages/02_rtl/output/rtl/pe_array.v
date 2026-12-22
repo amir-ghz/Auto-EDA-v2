@@ -1,4 +1,7 @@
 // 12 x 14 PE array (spec 4.4): GIN fan-out, vertical psum chains, row 0 to the GON.
+// start, reset and the PE configuration are re-registered once per row so the chip-wide
+// broadcast is one flop-to-flop hop (start reaches the PEs one cycle after the engines;
+// the earliest PE input, a psum read-back, needs >= 4 cycles, so this is safe).
 module pe_array #(
   parameter ROWS = 12,
   parameter COLS = 14
@@ -40,6 +43,15 @@ module pe_array #(
   generate
     for (r = 0; r < ROWS; r = r + 1) begin : g_r
       wire head = (r == rows_act - 4'd1);
+      reg        start_q, rst_q;
+      reg [3:0]  sq_q, uq_q, sh_q;
+      reg [4:0]  p_q;
+      reg [7:0]  nf_q;
+      reg [9:0]  f_q;
+      always @(posedge clk) begin
+        rst_q <= rst_n; start_q <= start & rst_n;
+        sq_q <= cfg_sq; uq_q <= cfg_uq; p_q <= cfg_p; nf_q <= cfg_nf; f_q <= cfg_f; sh_q <= cfg_sh;
+      end
       for (j = 0; j < COLS; j = j + 1) begin : g_c
         localparam integer I = r * COLS + j;
         assign en[I] = (r < rows_act) & (j < cols_act);
@@ -58,9 +70,9 @@ module pe_array #(
           assign por[I]         = gr[j];
         end
         pe u_pe (
-          .clk(clk), .rst_n(rst_n), .start(start), .en(en[I]),
-          .cfg_sq(cfg_sq), .cfg_uq(cfg_uq), .cfg_p(cfg_p), .cfg_nf(cfg_nf),
-          .cfg_f(cfg_f), .cfg_sh(cfg_sh),
+          .clk(clk), .rst_n(rst_q), .start(start_q), .en(en[I]),
+          .cfg_sq(sq_q), .cfg_uq(uq_q), .cfg_p(p_q), .cfg_nf(nf_q),
+          .cfg_f(f_q), .cfg_sh(sh_q),
           .filt_valid(fv[I]), .filt_data(fd[16*r +: 16]), .filt_ready(fr[I]),
           .ifm_valid(iv[I]),  .ifm_data(id[16*r +: 16]),  .ifm_ready(ir[I]),
           .pin_valid(piv[I]), .pin_data(pid[16*I +: 16]), .pin_ready(pir[I]),

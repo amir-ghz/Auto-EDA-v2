@@ -16,3 +16,4 @@
 2026-12-22T11:04:14-05:00 | fix | regenerated vectors; regress.sh always regenerates vectors before simulating
 2026-12-22T11:04:14-05:00 | decision | Icarus X seen in the hung run (prd_busy=x) was from the stale-vector run; Icarus L3 and D3 pass after fixes, so no X bug remains
 2026-12-22T11:04:14-05:00 | stage_end | verify.md 50/50 bit-exact incl. 40 random layers; synth.md 0 latches; gate pre-approved by human (no wait)
+2026-12-22T11:12:26-05:00 | fix | revisit from stage 03: pe_array registers start/rst/cfg once per row (chip-wide broadcast becomes one flop hop); regress.sh 50/50 PASS after change (work/sim/regress.txt)

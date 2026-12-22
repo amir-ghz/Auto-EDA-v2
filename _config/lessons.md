@@ -19,3 +19,7 @@ Failures solved in this workspace. Append one entry per failure, three lines at 
 ### Simulation vectors silently stale after a model change
 - Cause: vectors in work/sim/vec were generated before the register-map edit.
 - Fix: `tools/regress.sh` regenerates all vectors before every run.
+
+### [ERROR GUI-0077] QStandardPaths: error creating runtime directory '/run/user/1008' (6_report)
+- Cause: the final report's screenshot runs Qt inside the read-only container without XDG_RUNTIME_DIR.
+- Fix: tools/orfs.sh passes `--env XDG_RUNTIME_DIR=<work_dir>/xdg` (created, mode 700).
