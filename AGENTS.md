@@ -18,6 +18,7 @@ There are no agent roles. One agent does the work by reading the files below whe
 | `_config/lessons.md` | failures already solved in this workspace | whenever a tool run fails |
 | `tools/` | small scripts for mechanical work | the contract or a lesson points to one |
 | `work/` | build trees and scratch (gitignored) | never commit it |
+| `README.md` | the human write-up of a past run | never: it would leak that run's answers |
 
 ## Rules
 
@@ -26,5 +27,6 @@ There are no agent roles. One agent does the work by reading the files below whe
   summarize for the human. Continue to the next stage only if the human said so.
 - When a tool run fails and you find the fix, add it to `_config/lessons.md`. Fix the source
   (contract, lesson, script) so the next run does not repeat the failure.
+- Do not read `README.md`. It describes a past run for humans.
 - Stay inside this folder. Do not read `~/amir/Auto-EDA`, `~/amir/research` or any other project on
   this machine. You may use the tools in `_config/toolchain.md` and public documentation.
