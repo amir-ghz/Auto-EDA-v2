@@ -1,0 +1,17 @@
+# RUNLOG 01_spec
+
+`time | event | detail`
+
+2026-12-22T10:27:16-05:00 | stage_start | brief input/eyeriss_brief.md
+2026-12-22T10:27:16-05:00 | human | asked: replicate Eyeriss from input/eyeriss_brief.md; run all stages 01-05 in order without stopping at review gates; log per _config/conventions.md
+2026-12-22T10:27:16-05:00 | decision | review gates: human pre-approved continuing through all gates, so each gate is logged and committed but not waited on
+2026-12-22T10:27:26-05:00 | human | asked mid-run: use all server resources effectively and in parallel to reach results fast
+2026-12-22T10:27:26-05:00 | decision | parallel plan: unit/system sims run concurrently; PE harden runs >=4 size/density trials concurrently; chip runs parallel trials; ORFS NUM_CORES set per job so total stays <~100 of 128 cores (machine shared, load ~10 at start)
+2026-12-22T10:28:52-05:00 | decision | filter spad 224x16 -> fakeram45_256x16 (smallest fakeram holding it; SRAM as in Eyeriss); ifmap 12x16 and psum 24x16 spads -> DFF
+2026-12-22T10:28:52-05:00 | decision | GLB bank 4 KB -> fakeram45_512x64 (exact size, 64-bit = RLC word); 27 banks
+2026-12-22T10:28:52-05:00 | decision | repeated block = pe (1 SRAM + spads + MAC + 4 FIFOs); hardened once, instantiated 168x
+2026-12-22T10:28:52-05:00 | decision | arithmetic: 16x16 signed product, arithmetic shift SH, truncate to 16b, mod-2^16 accumulate (order independent, so golden model is a direct conv)
+2026-12-22T10:28:52-05:00 | decision | zero gating as data gating (SRAM CE, operand regs, acc write disabled), cycle count unchanged; verified by gated-cycle count vs model
+2026-12-22T10:28:52-05:00 | decision | host computes derived config (strides, counts, ID tables) -> no dividers/multipliers in controller; mirrors Eyeriss scan-chain config
+2026-12-22T10:28:52-05:00 | decision | physical: PE macro metal1-5, power pins metal5; chip connects with metal6 straps; first die ~2.8x2.8 mm
+2026-12-22T10:28:53-05:00 | stage_end | spec.md, targets.json written; gate pre-approved by human (no wait)

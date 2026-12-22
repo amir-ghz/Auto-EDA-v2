@@ -1,0 +1,50 @@
+{
+  "source": "input/eyeriss_brief.md",
+  "published": {
+    "process": "TSMC 65 nm LP, 1P9M",
+    "process_nm": 65,
+    "pe_rows": 12,
+    "pe_cols": 14,
+    "pe_count": 168,
+    "data_bits": 16,
+    "dataflow": "row-stationary",
+    "clock_mhz_nominal": 200,
+    "clock_mhz_range": [100, 250],
+    "peak_macs_per_cycle": 168,
+    "peak_gmacs_at_200mhz": 33.6,
+    "pe_ifmap_spad": {"words": 12, "bits": 16},
+    "pe_filter_spad": {"words": 224, "bits": 16, "type": "SRAM"},
+    "pe_psum_spad": {"words": 24, "bits": 16},
+    "pe_spad_total_bytes": 520,
+    "zero_gating": "skip MAC when ifmap value is zero",
+    "glb_kbytes": 108,
+    "glb_banks": 27,
+    "glb_bank_kbytes": 4,
+    "rlc_word_bits": 64,
+    "noc": ["GIN multicast by (row ID, col ID)", "GON", "local PE-to-PE psum links"],
+    "logic_kgates_nand2": 1852,
+    "core_mm": [3.5, 3.5],
+    "core_area_mm2": 12.25,
+    "die_mm": [4.0, 4.0],
+    "die_area_mm2": 16.0,
+    "power_mw": 278,
+    "power_conditions": "1.0 V, 200 MHz, AlexNet CONV layers, measured silicon"
+  },
+  "this_build": {
+    "process": "nangate45 (FreePDK45 + Nangate Open Cell Library)",
+    "process_nm": 45,
+    "clock_period_ns": 5.0,
+    "area_scale_to_65nm": "(65/45)^2 = 2.0864",
+    "filter_spad_macro": "fakeram45_256x16",
+    "glb_bank_macro": "fakeram45_512x64"
+  },
+  "acceptance": [
+    {"id": "A1", "text": "Bit-exact simulation against a golden model on a multi-channel 2-D convolution exercising RLC compression and decompression, multicast by row and column ID, row-stationary reuse and zero gating", "check": "tb_top passes all layers bit for bit; tb_rlc, tb_pe, tb_gin, tb_glb pass"},
+    {"id": "A2a", "text": "PE hardened once as a macro", "check": "stage 03 PE abstract (LEF+LIB+GDS), 0 routed DRC, WNS >= 0 at 5.0 ns"},
+    {"id": "A2b", "text": "Chip with all 168 PEs and 27 GLB banks routed with 0 detailed-router DRC violations", "check": "stage 04 detailed route DRC count = 0, macro count = 195"},
+    {"id": "A2c", "text": "WNS >= 0 at a 5.0 ns clock (200 MHz)", "check": "post-route STA at the chip level"},
+    {"id": "A3a", "text": "Report logic size in NAND2-equivalent gates measured at 45 nm", "check": "std-cell area / NAND2_X1 area (0.798 um^2 from the liberty)"},
+    {"id": "A3b", "text": "Report core area measured at 45 nm; for comparison only, scaled by (65/45)^2 and labeled scaled", "check": "report.md comparison table"},
+    {"id": "A4", "text": "Power reported only as an indicative post-route estimate, never as a match to silicon", "check": "report.md wording"}
+  ]
+}
