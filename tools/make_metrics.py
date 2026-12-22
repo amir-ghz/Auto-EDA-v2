@@ -64,7 +64,7 @@ M = {
         "die_area_mm2_scaled": chip["die_um2"] / 1e6 * S,
         "logic_area_mm2_scaled": logic_um2 / 1e6 * S,
     },
-    "published": {k: pub[k] for k in ("logic_kgates_nand2", "core_area_mm2", "die_area_mm2",
+    "published": {k: pub[k] for k in ("logic_kgates_nand2", "logic_kgates_nand2_logic_only", "core_area_mm2", "die_area_mm2",
                                        "clock_mhz_nominal", "power_mw", "pe_count",
                                        "glb_banks", "glb_kbytes")},
 }

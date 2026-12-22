@@ -25,7 +25,7 @@ Published, measured (45 nm) and scaled values are kept in separate columns. Scal
 
 | metric | published (65 nm) | measured, this build (45 nm) | scaled to 65 nm | source of measured value |
 |---|---|---|---|---|
-| logic size | 1,852 k NAND2-eq | **2,645 k NAND2-eq** (post-route std cells, 2,110,569 µm²); 2,369 k at synthesis | – (gate counts are node-independent) | 168 x pe + top; NAND2_X1 = 0.798 µm²; synthesis: stages/02_rtl/output/synth.md |
+| logic size | 1,852 k NAND2-eq, all std cells incl. register scratchpads (ISSCC 2016); 1,176 k logic only (JSSC 2017 Table IV) | **2,645 k NAND2-eq** (post-route std cells incl. register scratchpads, 2,110,569 µm²; compare with 1,852 k); 2,369 k at synthesis | – (gate counts are node-independent) | 168 x pe + top; NAND2_X1 = 0.798 µm²; synthesis: stages/02_rtl/output/synth.md |
 | core area | 12.25 mm² (3.5 × 3.5 mm) | **6.047 mm²** (2459.9 × 2458.4 µm) | **12.62 mm² (scaled)** | stages/05_signoff/output/signoff/chip.json |
 | die area | 16.0 mm² (4.0 × 4.0 mm, with I/O pads) | 6.150 mm² (2480 × 2480 µm, no pads) | 12.83 mm² (scaled; no pads, not comparable) | stages/05_signoff/output/signoff/chip.json |
 | clock | 200 MHz | **200 MHz met**: setup WNS +2.273 ns, TNS 0.0, hold WS +0.0097 ns at 5.0 ns (typical corner) | – | stages/05_signoff/output/signoff/chip.json |

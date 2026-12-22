@@ -35,3 +35,7 @@ Failures solved in this workspace. Append one entry per failure, three lines at 
 ### finish__timing__drv__max_cap > 0 on long broadcast nets to many macros (chip)
 - Cause: post-GRT repair_design leaves some (28 here); detailed-route SPEF raises it (99). CAP_MARGIN/SLEW_MARGIN 25 made it worse (129).
 - Fix: POST_GLOBAL_ROUTE_TCL second pass `repair_design -max_wire_length 400 -cap_margin 40 -slew_margin 20`, hold repair, DPL, incremental GRT (stages/04_chip/output/config/post_grt_repair.tcl): 0/0 DRVs.
+
+### Published gate count does not match between paper versions (Eyeriss 1,852k vs 1,176k)
+- Cause: ISSCC 2016 counts all std cells incl. register scratchpads; JSSC 2017 Table IV counts logic only.
+- Fix: record each published number with its table and definition in targets.json; compare like with like.

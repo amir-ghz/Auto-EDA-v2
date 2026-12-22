@@ -17,3 +17,4 @@
 2026-12-22T10:28:53-05:00 | stage_end | spec.md, targets.json written; gate pre-approved by human (no wait)
 2026-12-22T10:30:28-05:00 | decision | revisit from stage 02: added register 0x012 IFM_K_STRIDE=q*H*W so the ifmap sender needs no multiplier (spec.md 4.7)
 2026-12-22T10:33:42-05:00 | fix | ID-table addresses 0x100+3i+g overlapped row-ID range 0x200 (i up to 167 -> 0x2F7); moved to col 0x400+256g+i, row 0x200+16g+r (spec.md 4.7)
+2026-12-22T16:46:57-05:00 | human | correction after the run: brief gave 1,852k (ISSCC 2016, incl. register spads) as JSSC logic size; JSSC 2017 Table IV says 1,176k logic only. Brief and targets.json now carry both with sources

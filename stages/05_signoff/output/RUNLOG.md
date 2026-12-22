@@ -11,3 +11,4 @@
 2026-12-22T12:32:59-05:00 | stage_end | report.md, metrics.json, die.png, signoff/; final gate pre-approved by human (no wait)
 2026-12-22T13:17:44-05:00 | fix | re-signed off on cG: signoff/chip.json (setup +2.2732, hold +0.0097), signoff/drv.txt (max_slew 0, max_cap 0 via sta counts), metrics.json, die.png, report.md regenerated
 2026-12-22T13:17:44-05:00 | stage_end | all acceptance items met; electrical rules now clean; remaining not-checked items listed in report.md
+2026-12-22T16:46:57-05:00 | fix | regenerated metrics.json and report.md with both published gate counts; build's 2,645k (all std cells incl. register spads) is compared with 1,852k; no measured value changed

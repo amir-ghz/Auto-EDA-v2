@@ -7,7 +7,9 @@ with the published chip.
 ## Sources
 - Y.-H. Chen, T. Krishna, J. S. Emer, V. Sze, "Eyeriss: An Energy-Efficient Reconfigurable
   Accelerator for Deep Convolutional Neural Networks," IEEE JSSC, vol. 52, no. 1, pp. 127–138,
-  Jan. 2017, doi:10.1109/JSSC.2016.2616357.
+  Jan. 2017, doi:10.1109/JSSC.2016.2616357. Table IV is the chip specification.
+- Y.-H. Chen et al., "Eyeriss: An Energy-Efficient Reconfigurable Accelerator for Deep CNNs,"
+  ISSCC 2016, slides (chip spec slide 38).
 - Y.-H. Chen, J. Emer, V. Sze, "Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for
   Convolutional Neural Networks," ISCA 2016, pp. 367–379, doi:10.1145/3007787.3001177
   (the row-stationary dataflow).
@@ -27,7 +29,8 @@ with the published chip.
 ## Published numbers to compare against
 | Metric | Published |
 |---|---|
-| Logic size | 1,852k NAND2-equivalent gates |
+| Logic size, all standard cells | 1,852k NAND2-equivalent gates, including the register scratchpads (ISSCC 2016 slides, chip spec) |
+| Logic size, logic only | 1,176k NAND2-equivalent gates, SRAM and register scratchpads excluded (JSSC 2017, Table IV) |
 | Core area | 3.5 mm × 3.5 mm = 12.25 mm² (65 nm) |
 | Die area | 4.0 mm × 4.0 mm = 16.0 mm² with I/O pads |
 | Clock | 200 MHz |

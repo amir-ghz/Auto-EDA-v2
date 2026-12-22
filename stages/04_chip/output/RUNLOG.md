@@ -46,3 +46,4 @@
 2026-12-22T13:13:27-05:00 | decision | adopt cG; post_grt_repair.tcl (400 um / 40 % / 20 %) added to config.mk as POST_GLOBAL_ROUTE_TCL
 2026-12-22T13:17:44-05:00 | tool_run | trials cH (250 um/40/20) and cI (300 um/50/30): finish rc=0, 1123 s / 1167 s, 32 cores each; both DRC 0, timing met, max_cap 0, max_slew 0, but 17,166 / 14,787 repair buffers vs cG 7,566
 2026-12-22T13:17:44-05:00 | stage_end | revisit done: final chip = cG (work/orfs/chip_cG), 0 DRC, setup +2.273 ns, hold +0.0097 ns, 0 max-cap, 0 max-slew; reports/ refreshed
+2026-12-22T16:46:57-05:00 | decision | removed stray 32/ folder at workspace root (empty logs from the 11:34 launch typo)

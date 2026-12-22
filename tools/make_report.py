@@ -54,8 +54,8 @@ w("45 nm area × (65/45)² = × %.4f; it is an area-only normalization, labeled 
 w("")
 w("| metric | published (65 nm) | measured, this build (45 nm) | scaled to 65 nm | source of measured value |")
 w("|---|---|---|---|---|")
-w("| logic size | %s k NAND2-eq | **%s k NAND2-eq** (post-route std cells, %s µm²); %s at synthesis | – (gate counts are node-independent) | %s; NAND2_X1 = %.3f µm²; synthesis: stages/02_rtl/output/synth.md |"
-  % (f"{P['logic_kgates_nand2']:,}", f"{v('logic_kgates_nand2'):,.0f}", f"{v('logic_area_um2'):,.0f}", "2,369 k", src("logic_area_um2"), v("nand2_x1_area_um2")))
+w("| logic size | %s k NAND2-eq, all std cells incl. register scratchpads (ISSCC 2016); %s k logic only (JSSC 2017 Table IV) | **%s k NAND2-eq** (post-route std cells incl. register scratchpads, %s µm²; compare with %s k); %s at synthesis | – (gate counts are node-independent) | %s; NAND2_X1 = %.3f µm²; synthesis: stages/02_rtl/output/synth.md |"
+  % (f"{P['logic_kgates_nand2']:,}", f"{P['logic_kgates_nand2_logic_only']:,}", f"{v('logic_kgates_nand2'):,.0f}", f"{v('logic_area_um2'):,.0f}", f"{P['logic_kgates_nand2']:,}", "2,369 k", src("logic_area_um2"), v("nand2_x1_area_um2")))
 w("| core area | %.2f mm² (3.5 × 3.5 mm) | **%.3f mm²** (%.1f × %.1f µm) | **%.2f mm² (scaled)** | %s |"
   % (P["core_area_mm2"], v("core_area_mm2"), *v("core_um"), S["core_area_mm2_scaled"], src("core_area_mm2")))
 w("| die area | %.1f mm² (4.0 × 4.0 mm, with I/O pads) | %.3f mm² (%.0f × %.0f µm, no pads) | %.2f mm² (scaled; no pads, not comparable) | %s |"
