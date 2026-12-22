@@ -23,3 +23,7 @@ Failures solved in this workspace. Append one entry per failure, three lines at 
 ### [ERROR GUI-0077] QStandardPaths: error creating runtime directory '/run/user/1008' (6_report)
 - Cause: the final report's screenshot runs Qt inside the read-only container without XDG_RUNTIME_DIR.
 - Fix: tools/orfs.sh passes `--env XDG_RUNTIME_DIR=<work_dir>/xdg` (created, mode 700).
+
+### [ERROR PDN-0006] VDD on metal5 is blocked by obstructions on metal6 for <macro> (chip floorplan)
+- Cause: nangate45 platform config.mk hard-sets MAX_ROUTING_LAYER = metal10 after the design config, so a block's cap is ignored (GRT log: "Max routing layer: metal10").
+- Fix: `override export MAX_ROUTING_LAYER = metal5` in the block config.mk; check the GRT log line and the OBS layers in the abstract LEF.

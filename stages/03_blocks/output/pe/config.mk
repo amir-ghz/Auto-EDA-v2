@@ -18,10 +18,11 @@ export PLACE_DENSITY   = $(PE_DENS)
 # filter-spad SRAM placed by hand (pins face the logic)
 export MACRO_PLACEMENT_TCL = $(PE_DIR)/macro_place.tcl
 export MACRO_PLACE_HALO    = 4 4
-# PE uses metal1-metal5 only; power pins are the metal5 straps (chip straps on metal6)
+# PE uses metal1-metal6; power pins are its metal6 straps (the chip ties them to metal7)
 export PDN_TCL             = $(PE_DIR)/pdn.tcl
 export MIN_ROUTING_LAYER   = metal2
-export MAX_ROUTING_LAYER   = metal5
+# the platform config.mk hard-sets MAX_ROUTING_LAYER = metal10 after this file: override it
+override export MAX_ROUTING_LAYER = metal6
 export IO_PLACER_H         = metal3
 export IO_PLACER_V         = metal4
 export IO_CONSTRAINTS      = $(PE_DIR)/io.tcl
