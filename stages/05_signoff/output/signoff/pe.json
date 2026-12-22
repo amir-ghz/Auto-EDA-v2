@@ -1,0 +1,6 @@
+{"die_um": [140.000, 140.000], "die_um2": 19600.0, "core_um": [135.850, 134.400], "core_um2": 18258.2,
+ "pe_macros": 0, "glb_macros": 0, "other_macros": 1,
+ "stdcell_count": 5608, "stdcell_area_um2": 11956.4, "tap_area_um2": 77.4, "fill_area_um2": 2441.1,
+ "nand2_x1_area_um2": 0.7980,
+ "setup_wns_ns": 1.8748, "setup_tns_ns": 0.0000, "hold_ws_ns": 0.0018, "fmax_mhz_from_wns": 320.0,
+ "power_total_w": 0.004294, "power_internal_w": 0.003011, "power_switching_w": 0.000882, "power_leakage_w": 0.000401}

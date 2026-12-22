@@ -20,10 +20,12 @@ nand2 = chip["nand2_x1_area_um2"]
 def m(value, src, unit=""):
     return {"value": value, "unit": unit, "source": src}
 
-pe_std = pe["stdcell_area_um2"] + pe["tap_area_um2"]
-top_std = chip["stdcell_area_um2"] + chip["tap_area_um2"]
+pe_std = pe["stdcell_area_um2"]          # logic std cells (no tap, no fill)
+top_std = chip["stdcell_area_um2"]
+taps = n_pe_tmp = None
 n_pe = chip["pe_macros"]
 logic_um2 = n_pe * pe_std + top_std
+tap_um2 = n_pe * pe["tap_area_um2"] + chip["tap_area_um2"]
 reg = open(reg_f).read()
 n_tests = len(re.findall(r"^RESULT", reg, re.M))
 n_pass = len(re.findall(r"PASS\s*$", reg, re.M))
@@ -36,8 +38,9 @@ M = {
     "pe_macros": m(n_pe, chip_f),
     "glb_macros": m(chip["glb_macros"], chip_f),
     "pe_outline_um": m(pe["die_um"], pe_f, "um"),
-    "pe_stdcell_area_um2": m(pe_std, pe_f + " (std cells + taps, no fill)", "um2"),
-    "top_stdcell_area_um2": m(top_std, chip_f + " (std cells + taps outside PEs, no fill)", "um2"),
+    "pe_stdcell_area_um2": m(pe_std, pe_f + " (post-route std cells incl. buffers; no tap, no fill)", "um2"),
+    "top_stdcell_area_um2": m(top_std, chip_f + " (post-route std cells outside PEs incl. CTS/hold buffers; no tap, no fill)", "um2"),
+    "tap_area_um2": m(tap_um2, "168 x pe tap + chip tap (physical-only, not counted as logic)", "um2"),
     "logic_area_um2": m(logic_um2, "168 x pe + top", "um2 (45 nm)"),
     "nand2_x1_area_um2": m(nand2, chip_f + " (NAND2_X1 master)", "um2"),
     "logic_kgates_nand2": m(logic_um2 / nand2 / 1000.0, "logic_area / NAND2_X1 area", "k NAND2-eq"),
@@ -50,6 +53,10 @@ M = {
     "chip_route_drc": m(chip_rt.get("detailedroute__route__drc_errors"), chip_rt_f),
     "pe_route_drc": m(pe_rt.get("detailedroute__route__drc_errors"), pe_rt_f),
     "chip_power_mw_indicative": m(chip["power_total_w"] * 1e3, chip_f + ".power.txt (OpenSTA, default activity, typical corner 1.1 V)", "mW, indicative only"),
+    "pe_power_mw_indicative": m(pe["power_total_w"] * 1e3, pe_f + ".power.txt (one PE incl. its SRAM, default activity)", "mW, indicative only"),
+    "chip_plus_pe_power_mw_indicative": m(chip["power_total_w"] * 1e3 + n_pe * pe["power_total_w"] * 1e3,
+        "chip top level + 168 x PE (the PE timing model has no power data, so the chip run excludes PE power)",
+        "mW, indicative only, default activity, 1.1 V typical"),
     "tests_pass": m([n_pass, n_tests], reg_f),
     "scaled_to_65nm": {
         "formula": "A65 = A45 x (65/45)^2 = A45 x %.4f" % S,

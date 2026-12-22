@@ -1,0 +1,155 @@
+{
+ "die_area_mm2": {
+  "value": 6.1504,
+  "unit": "mm2 (45 nm, no I/O pads)",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "die_um": {
+  "value": [
+   2480.0,
+   2480.0
+  ],
+  "unit": "um",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "core_area_mm2": {
+  "value": 6.047491900000001,
+  "unit": "mm2 (45 nm)",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "core_um": {
+  "value": [
+   2459.93,
+   2458.4
+  ],
+  "unit": "um",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "pe_macros": {
+  "value": 168,
+  "unit": "",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "glb_macros": {
+  "value": 27,
+  "unit": "",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "pe_outline_um": {
+  "value": [
+   140.0,
+   140.0
+  ],
+  "unit": "um",
+  "source": "stages/05_signoff/output/signoff/pe.json"
+ },
+ "pe_stdcell_area_um2": {
+  "value": 11956.4,
+  "unit": "um2",
+  "source": "stages/05_signoff/output/signoff/pe.json (post-route std cells incl. buffers; no tap, no fill)"
+ },
+ "top_stdcell_area_um2": {
+  "value": 87964.1,
+  "unit": "um2",
+  "source": "stages/05_signoff/output/signoff/chip.json (post-route std cells outside PEs incl. CTS/hold buffers; no tap, no fill)"
+ },
+ "tap_area_um2": {
+  "value": 25443.800000000003,
+  "unit": "um2",
+  "source": "168 x pe tap + chip tap (physical-only, not counted as logic)"
+ },
+ "logic_area_um2": {
+  "value": 2096639.3,
+  "unit": "um2 (45 nm)",
+  "source": "168 x pe + top"
+ },
+ "nand2_x1_area_um2": {
+  "value": 0.798,
+  "unit": "um2",
+  "source": "stages/05_signoff/output/signoff/chip.json (NAND2_X1 master)"
+ },
+ "logic_kgates_nand2": {
+  "value": 2627.367543859649,
+  "unit": "k NAND2-eq",
+  "source": "logic_area / NAND2_X1 area"
+ },
+ "chip_setup_wns_ns": {
+  "value": 2.2636,
+  "unit": "ns at 5.0 ns clock",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "chip_setup_tns_ns": {
+  "value": 0.0,
+  "unit": "ns",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "chip_hold_ws_ns": {
+  "value": 0.0097,
+  "unit": "ns",
+  "source": "stages/05_signoff/output/signoff/chip.json"
+ },
+ "chip_fmax_mhz": {
+  "value": 365.4,
+  "unit": "MHz",
+  "source": "stages/05_signoff/output/signoff/chip.json (1000 / (5.0 - WNS))"
+ },
+ "pe_setup_wns_ns": {
+  "value": 1.8748,
+  "unit": "ns",
+  "source": "stages/05_signoff/output/signoff/pe.json"
+ },
+ "pe_hold_ws_ns": {
+  "value": 0.0018,
+  "unit": "ns",
+  "source": "stages/05_signoff/output/signoff/pe.json"
+ },
+ "chip_route_drc": {
+  "value": 0,
+  "unit": "",
+  "source": "stages/05_signoff/output/signoff/chip_5_2_route.json"
+ },
+ "pe_route_drc": {
+  "value": 0,
+  "unit": "",
+  "source": "stages/05_signoff/output/signoff/pe_5_2_route.json"
+ },
+ "chip_power_mw_indicative": {
+  "value": 104.82600000000001,
+  "unit": "mW, indicative only",
+  "source": "stages/05_signoff/output/signoff/chip.json.power.txt (OpenSTA, default activity, typical corner 1.1 V)"
+ },
+ "pe_power_mw_indicative": {
+  "value": 4.2940000000000005,
+  "unit": "mW, indicative only",
+  "source": "stages/05_signoff/output/signoff/pe.json.power.txt (one PE incl. its SRAM, default activity)"
+ },
+ "chip_plus_pe_power_mw_indicative": {
+  "value": 826.2180000000001,
+  "unit": "mW, indicative only, default activity, 1.1 V typical",
+  "source": "chip top level + 168 x PE (the PE timing model has no power data, so the chip run excludes PE power)"
+ },
+ "tests_pass": {
+  "value": [
+   50,
+   50
+  ],
+  "unit": "",
+  "source": "stages/02_rtl/output/sim/regress_results.txt"
+ },
+ "scaled_to_65nm": {
+  "formula": "A65 = A45 x (65/45)^2 = A45 x 2.0864",
+  "core_area_mm2_scaled": 12.617606556790124,
+  "die_area_mm2_scaled": 12.832316049382717,
+  "logic_area_mm2_scaled": 4.374469650617284
+ },
+ "published": {
+  "logic_kgates_nand2": 1852,
+  "core_area_mm2": 12.25,
+  "die_area_mm2": 16.0,
+  "clock_mhz_nominal": 200,
+  "power_mw": 278,
+  "pe_count": 168,
+  "glb_banks": 27,
+  "glb_kbytes": 108
+ }
+}

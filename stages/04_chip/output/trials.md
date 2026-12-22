@@ -17,6 +17,10 @@ All trials: 168 PE + 27 GLB macros = 195 (`reports/macro_place_check.txt`), 5.0 
 | cD | 172 | 2480 | 0.35 | 0.10 | – | – | – | – | – | – | 19,220 | 45 | fail: RSZ-0060 max buffer count at CTS |
 | **cE** | **172** | **2480** | **0.35** | **0.04** | **100,405** | **+2.264** | **+0.010** | **0** | **0** | **6.36** | **6,365** | **703** (from CTS) | **pass: final** |
 
+| cF | 172 | 2480 | 0.35 | 0.04 (+ CAP/SLEW_MARGIN 25) | 102,709 | +2.295 | +0.027 | 0 | 0 | 6.32 | – | 824 (from 3_4) | DRC/timing pass, but 129 max-cap DRVs (cE: 99); not chosen |
+
 cD and cE reuse cA′'s placement (results up to `3_place` copied with timestamps kept, so make
-resumes at CTS). Wall time is the `runs.txt` line of each run; trials ran concurrently
+resumes at CTS); cF reuses it up to global placement and resumes at 3_4 resizing.
+Electrical DRVs (max cap / max slew from `6_report.json`): cA′ –, cE 99 / 1, cF 129 / 1, all on the
+quasi-static `cfg_*` broadcast nets (see stage 05 report). Wall time is the `runs.txt` line of each run; trials ran concurrently
 (up to 4 × 32 cores). Std-cell area includes tap cells, excludes fill.

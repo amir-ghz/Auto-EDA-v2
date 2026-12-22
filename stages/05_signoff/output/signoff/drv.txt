@@ -1,0 +1,209 @@
+[INFO ORD-0030] Using 8 thread(s).
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+wire36073/Z                             0.20    0.21   -0.02 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+wire36073/Z                           242.31  492.79 -250.48 (VIOLATED)
+
+wire36081/Z                           242.31  471.91 -229.60 (VIOLATED)
+
+wire36083/Z                           242.31  465.95 -223.64 (VIOLATED)
+
+wire36076/Z                           242.31  463.37 -221.06 (VIOLATED)
+
+max_cap36075/Z                        242.31  455.04 -212.73 (VIOLATED)
+
+max_cap36084/Z                        242.31  453.21 -210.90 (VIOLATED)
+
+wire36078/Z                           242.31  443.73 -201.42 (VIOLATED)
+
+wire36086/Z                           242.31  416.86 -174.55 (VIOLATED)
+
+max_cap36080/Z                        242.31  397.33 -155.02 (VIOLATED)
+
+max_cap36116/Z                        242.31  368.16 -125.85 (VIOLATED)
+
+wire36097/Z                           242.31  352.47 -110.16 (VIOLATED)
+
+wire36088/Z                           242.31  336.52  -94.21 (VIOLATED)
+
+max_cap36132/Z                        242.31  334.84  -92.53 (VIOLATED)
+
+max_cap36085/Z                        242.31  270.96  -28.65 (VIOLATED)
+
+max_cap36099/Z                        242.31  268.49  -26.18 (VIOLATED)
+
+place27096/Z                          484.01  508.42  -24.41 (VIOLATED)
+
+place27721/Z                          121.15  139.74  -18.59 (VIOLATED)
+
+place27899/Z                          121.15  137.03  -15.87 (VIOLATED)
+
+place27874/Z                          121.15  135.94  -14.78 (VIOLATED)
+
+place26861/Z                          121.15  134.57  -13.42 (VIOLATED)
+
+place27700/Z                           60.65   72.92  -12.27 (VIOLATED)
+
+place26800/Z                          121.15  133.42  -12.26 (VIOLATED)
+
+_70532_/ZN                             52.11   64.06  -11.95 (VIOLATED)
+
+place26915/Z                          484.01  495.51  -11.50 (VIOLATED)
+
+place27223/Z                           60.65   70.24   -9.59 (VIOLATED)
+
+place23429/Z                           60.65   70.00   -9.35 (VIOLATED)
+
+place27849/Z                          121.15  130.43   -9.27 (VIOLATED)
+
+_55135_/ZN                             26.05   35.13   -9.08 (VIOLATED)
+
+place24290/Z                           60.65   68.62   -7.97 (VIOLATED)
+
+place24322/Z                           60.65   68.13   -7.47 (VIOLATED)
+
+place19807/Z                          121.15  128.57   -7.41 (VIOLATED)
+
+place24187/Z                           60.65   67.92   -7.27 (VIOLATED)
+
+place26939/Z                           60.65   67.86   -7.21 (VIOLATED)
+
+place27785/Z                          121.15  128.21   -7.06 (VIOLATED)
+
+place26901/Z                           60.65   67.36   -6.71 (VIOLATED)
+
+place27000/Z                          121.15  127.85   -6.70 (VIOLATED)
+
+place24274/Z                           60.65   67.30   -6.65 (VIOLATED)
+
+place24277/Z                           60.65   67.28   -6.63 (VIOLATED)
+
+_52659_/Z                              60.50   67.02   -6.52 (VIOLATED)
+
+place26851/Z                          484.01  490.50   -6.49 (VIOLATED)
+
+place24051/Z                           60.65   67.01   -6.36 (VIOLATED)
+
+max_cap36047/Z                        242.31  248.16   -5.85 (VIOLATED)
+
+place27145/Z                           60.65   66.46   -5.81 (VIOLATED)
+
+place24351/Z                           60.65   66.43   -5.77 (VIOLATED)
+
+place24457/Z                           60.65   66.39   -5.74 (VIOLATED)
+
+place27247/Z                          121.15  126.87   -5.71 (VIOLATED)
+
+_55524_/ZN                             26.05   31.60   -5.55 (VIOLATED)
+
+place24348/Z                           60.65   66.15   -5.49 (VIOLATED)
+
+place27692/Z                           60.65   65.88   -5.23 (VIOLATED)
+
+place27694/Z                           60.65   65.84   -5.19 (VIOLATED)
+
+place27959/Z                          121.15  126.33   -5.18 (VIOLATED)
+
+_38485_/Z                             120.85  125.94   -5.09 (VIOLATED)
+
+place27128/Z                          484.01  488.79   -4.78 (VIOLATED)
+
+place23578/Z                           60.65   65.03   -4.37 (VIOLATED)
+
+_52683_/ZN                             52.11   56.43   -4.32 (VIOLATED)
+
+place23423/Z                           60.65   64.91   -4.25 (VIOLATED)
+
+_45234_/Z                              60.50   64.41   -3.91 (VIOLATED)
+
+place24352/Z                           60.65   64.45   -3.80 (VIOLATED)
+
+place22944/Z                           60.65   64.42   -3.77 (VIOLATED)
+
+place27720/Z                          242.31  245.98   -3.67 (VIOLATED)
+
+wire36045/Z                           242.31  245.76   -3.45 (VIOLATED)
+
+place24357/Z                           60.65   63.92   -3.27 (VIOLATED)
+
+place23152/Z                           60.65   63.83   -3.17 (VIOLATED)
+
+place27015/Z                          484.01  487.01   -3.00 (VIOLATED)
+
+place27906/Z                          121.15  124.11   -2.96 (VIOLATED)
+
+place24053/Z                           60.65   63.59   -2.94 (VIOLATED)
+
+place24196/Z                           60.65   63.54   -2.89 (VIOLATED)
+
+place24217/Z                           60.65   63.42   -2.76 (VIOLATED)
+
+place27687/Z                           60.65   63.40   -2.75 (VIOLATED)
+
+_56145_/ZN                             26.05   28.73   -2.68 (VIOLATED)
+
+place27305/Z                          121.15  123.75   -2.59 (VIOLATED)
+
+place27353/Z                          121.15  123.74   -2.58 (VIOLATED)
+
+_56906_/Z                              60.50   63.06   -2.56 (VIOLATED)
+
+place26794/Z                           60.65   63.12   -2.47 (VIOLATED)
+
+place24113/Z                           60.65   63.12   -2.46 (VIOLATED)
+
+place27226/Z                           60.65   63.03   -2.38 (VIOLATED)
+
+place27931/Z                          121.15  123.47   -2.32 (VIOLATED)
+
+place27565/Z                          484.01  486.28   -2.27 (VIOLATED)
+
+_70325_/ZN                             60.58   62.73   -2.15 (VIOLATED)
+
+_55899_/ZN                             26.05   28.20   -2.15 (VIOLATED)
+
+place26995/Z                          121.15  123.27   -2.12 (VIOLATED)
+
+place24674/Z                           60.65   62.75   -2.09 (VIOLATED)
+
+place24325/Z                           60.65   62.72   -2.06 (VIOLATED)
+
+_59302_/ZN                            121.46  123.48   -2.02 (VIOLATED)
+
+_70105_/ZN                             26.70   28.71   -2.01 (VIOLATED)
+
+place28642/Z                           60.65   62.55   -1.90 (VIOLATED)
+
+place23223/Z                           60.65   62.51   -1.86 (VIOLATED)
+
+place23204/Z                           60.65   62.50   -1.85 (VIOLATED)
+
+place23246/Z                           60.65   62.42   -1.76 (VIOLATED)
+
+place22009/Z                           60.65   62.32   -1.66 (VIOLATED)
+
+place26920/Z                           60.65   62.25   -1.59 (VIOLATED)
+
+_36705_/ZN                             10.47   12.03   -1.56 (VIOLATED)
+
+_55699_/ZN                             25.33   26.82   -1.49 (VIOLATED)
+
+place20193/Z                          121.15  122.60   -1.45 (VIOLATED)
+
+_56606_/ZN                             26.05   27.45   -1.40 (VIOLATED)
+
+_70150_/ZN                             53.41   54.79   -1.38 (VIOLATED)
+
+place22738/Z                          121.15  122.22   -1.07 (VIOLATED)
+
+place23751/Z                           60.65   61.70   -1.05 (VIOLATED)
+
+_55460_/ZN                             31.74   32.76   -1.03 (VIOLATED)
+

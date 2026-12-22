@@ -15,3 +15,5 @@ for each script: name, what it does, which stage uses it.
 | `render_gds.py` | KLayout batch render of a GDS to PNG (layer colours from the platform .lyp) | 05 |
 | `signoff.tcl` | OpenROAD script: reload final odb+sdc+spef, recompute areas, macro counts, WNS/TNS/hold, power | 05 |
 | `make_metrics.py` | build stage-05 metrics.json from signoff JSONs, route JSONs, targets.json, test results (scaled values labeled) | 05 |
+| `annotate_die.py` | label regions and add a caption strip to the KLayout die render (Pillow) | 05 |
+| `make_report.py` | write stage-05 report.md from metrics.json, targets.json, regression results, DRV report | 05 |

@@ -32,3 +32,8 @@
 2026-12-22T12:14:40-05:00 | tool_run | trial cE (cA' placement + HOLD_SLACK_MARGIN 0.04) finish rc=0, 703 s wall (CTS->GDS), 32 cores: DRC 0, setup WS +2.264 ns, hold WS +0.0097 ns, 0 violations, 6,365 hold buffers
 2026-12-22T12:14:40-05:00 | decision | final chip = cE: all criteria met; config.mk defaults (pitch 172, die 2480, dens 0.35, hold margin 0.04) reproduce it
 2026-12-22T12:15:01-05:00 | stage_end | final cE: 195 macros, DRC 0, setup +2.264 ns, hold +0.0097 ns, GDS in work/orfs/chip_cE; trials.md, report.md, reports/; gate pre-approved by human (no wait)
+2026-12-22T12:18:12-05:00 | human | none; revisit from stage 05 to remove max-cap/max-slew DRVs on cfg broadcast nets
+2026-12-22T12:18:12-05:00 | decision | trial cF: cA' global placement (results up to 3_3_place_gp copied), CAP_MARGIN=25 SLEW_MARGIN=25 (resizer over-fix), HOLD_SLACK_MARGIN 0.04; rerun from 3_4 resize
+2026-12-22T12:18:18-05:00 | tool_run | trial cF from 3_4: tools/orfs.sh finish CAP_MARGIN=25 SLEW_MARGIN=25, work/orfs/chip_cF, 32 cores, pid 3569840
+2026-12-22T12:32:41-05:00 | tool_run | trial cF (from 3_4, CAP_MARGIN 25, SLEW_MARGIN 25, hold margin 0.04) finish rc=0, 824 s wall, 32 cores: DRC 0, setup +2.295 ns, hold +0.027 ns, max_cap DRV 129, max_slew 1 (worse than cE: 99/1)
+2026-12-22T12:32:41-05:00 | decision | keep cE as final: cF did not remove the cfg-net max-cap DRVs (GRT repair leaves 28, detailed-route SPEF raises to 99-129); a post-route ECO is outside the ORFS flow; residual DRVs reported in stage 05

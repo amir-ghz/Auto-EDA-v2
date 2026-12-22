@@ -31,3 +31,7 @@ Failures solved in this workspace. Append one entry per failure, three lines at 
 ### hold violation count > 0 after 6_report (chip), although CTS/GRT reported hold met
 - Cause: hold repair runs on estimated parasitics with 0 margin; final SPEF shifts short GIN->PE-macro paths by ~20 ps (macro model hold 0.14 ns).
 - Fix: HOLD_SLACK_MARGIN = 0.04 in the chip config.mk (0.1 hit RSZ-0060 max buffer count with 19k buffers).
+
+### finish__timing__drv__max_cap > 0 on long broadcast nets to many macros (chip)
+- Cause: post-GRT repair_design leaves some (28 here); detailed-route SPEF raises it (99). CAP_MARGIN/SLEW_MARGIN 25 made it worse (129).
+- Fix: not solved in-flow. Next time: register static broadcasts per row with (* keep *) so yosys does not merge them, or run a post-route ECO.
