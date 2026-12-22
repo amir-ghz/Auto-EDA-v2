@@ -1,0 +1,50 @@
+
+26. Printing statistics.
+
+=== gin ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     7829        - wires
+    10704        - wire bits
+      375        - public wires
+     3250        - public wire bits
+       15        - ports
+      742        - port bits
+     7815 1.47E+04 cells
+       12        -   $scopeinfo
+      133  141.512   AND2_X1
+        2     2.66   AND3_X1
+       15    23.94   AND4_X1
+       27    35.91   AOI211_X1
+      127  135.128   AOI21_X1
+       20    31.92   AOI221_X1
+        4    8.512   AOI222_X1
+       56    74.48   AOI22_X1
+     1668 7.54E+03   DFF_X1
+     1525    811.3   INV_X1
+      794 1.48E+03   MUX2_X1
+      530   422.94   NAND2_X1
+       38   40.432   NAND3_X1
+      142   188.86   NAND4_X1
+      102   81.396   NOR2_X1
+      121  128.744   NOR3_X1
+      185   246.05   NOR4_X1
+      101   134.33   OAI211_X1
+       91   96.824   OAI21_X1
+       49   78.204   OAI221_X1
+       24   51.072   OAI222_X1
+     1107  1472.31   OAI22_X1
+       11   20.482   OAI33_X1
+      109  115.976   OR2_X1
+       25    33.25   OR3_X1
+       42   67.032   OR4_X1
+      519  828.324   XNOR2_X1
+      236  376.656   XOR2_X1
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\gin': 14669.368000
+     of which used for sequential elements: 7542.696000 (51.42%)
+

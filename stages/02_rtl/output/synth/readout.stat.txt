@@ -1,0 +1,47 @@
+
+26. Printing statistics.
+
+=== readout ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1081        - wires
+     1617        - wire bits
+       49        - public wires
+      552        - public wire bits
+       15        - ports
+      138        - port bits
+     1035 2.08E+03 cells
+        2        -   $scopeinfo
+       13   13.832   AND2_X1
+       14    18.62   AND3_X1
+        7   11.172   AND4_X1
+        3     3.99   AOI211_X1
+       75     79.8   AOI21_X1
+        3    4.788   AOI221_X1
+       10     13.3   AOI22_X1
+      241 1.09E+03   DFF_X1
+       90    47.88   INV_X1
+      202  376.124   MUX2_X1
+       46   36.708   NAND2_X1
+       11   11.704   NAND3_X1
+       15    19.95   NAND4_X1
+      103   82.194   NOR2_X1
+       29   30.856   NOR3_X1
+        6     7.98   NOR4_X1
+        1     1.33   OAI211_X1
+       20    21.28   OAI21_X1
+        1    1.596   OAI221_X1
+       67    89.11   OAI22_X1
+        6    6.384   OR2_X1
+        1     1.33   OR3_X1
+        4    6.384   OR4_X1
+       48   76.608   XNOR2_X1
+       17   27.132   XOR2_X1
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\readout': 2079.854000
+     of which used for sequential elements: 1089.802000 (52.40%)
+

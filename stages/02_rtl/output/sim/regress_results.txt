@@ -1,0 +1,50 @@
+RESULT tb_pe cases=40 outputs=1945 errors=0 PASS
+RESULT tb_rlc streams=60 values=3139 words=509 errors=0 PASS
+RESULT tb_gin packets=3000 deliveries=11903 errors=0 PASS
+RESULT tb_glb ops=6000 reads=4813 collisions=420 errors=0 PASS
+RESULT D3 out_words=24/24 psum=72/72 gated=0/0 macs=1296/1296 cycles load=183 run=339 read=119 errors=0 PASS
+RESULT D2 out_words=24/24 psum=72/72 gated=1306/1306 macs=2592/2592 cycles load=307 run=601 read=119 errors=0 PASS
+RESULT L3 out_words=41/41 psum=256/256 gated=8116/8116 macs=12800/12800 cycles load=332 run=1038 read=328 errors=0 PASS
+RESULT R34 out_words=1/1 psum=56/56 gated=0/0 macs=2352/2352 cycles load=237 run=464 read=74 errors=0 PASS
+RESULT R17 out_words=17/17 psum=100/100 gated=8780/8780 macs=9600/9600 cycles load=699 run=913 read=143 errors=0 PASS
+RESULT R05 out_words=255/255 psum=770/770 gated=11382/11382 macs=18480/18480 cycles load=483 run=1324 read=1122 errors=0 PASS
+RESULT R33 out_words=22/22 psum=66/66 gated=0/0 macs=6336/6336 cycles load=578 run=1058 read=109 errors=0 PASS
+RESULT R35 out_words=4/4 psum=12/12 gated=0/0 macs=1728/1728 cycles load=237 run=2662 read=37 errors=0 PASS
+RESULT R04 out_words=37/37 psum=110/110 gated=3179/3179 macs=10560/10560 cycles load=1223 run=2603 read=175 errors=0 PASS
+RESULT D1 out_words=134/134 psum=784/784 gated=14088/14088 macs=28224/28224 cycles load=1220 run=2161 read=978 errors=0 PASS
+RESULT R10 out_words=44/44 psum=294/294 gated=20426/20426 macs=35280/35280 cycles load=396 run=3218 read=368 errors=0 PASS
+RESULT R39 out_words=51/51 psum=154/154 gated=2046/2046 macs=5544/5544 cycles load=99 run=2143 read=235 errors=0 PASS
+RESULT R02 out_words=50/50 psum=150/150 gated=3320/3320 macs=11250/11250 cycles load=802 run=1976 read=229 errors=0 PASS
+RESULT L2 out_words=162/162 psum=486/486 gated=7032/7032 macs=17496/17496 cycles load=1768 run=2977 read=701 errors=0 PASS
+RESULT R36 out_words=25/25 psum=144/144 gated=4104/4104 macs=6912/6912 cycles load=199 run=3633 read=194 errors=0 PASS
+RESULT R28 out_words=112/112 psum=336/336 gated=7721/7721 macs=26880/26880 cycles load=1446 run=2261 read=497 errors=0 PASS
+RESULT R07 out_words=96/96 psum=288/288 gated=46832/46832 macs=51840/51840 cycles load=1967 run=4078 read=440 errors=0 PASS
+RESULT R19 out_words=129/129 psum=800/800 gated=11680/11680 macs=38400/38400 cycles load=1425 run=3544 read=993 errors=0 PASS
+RESULT R00 out_words=288/288 psum=864/864 gated=48864/48864 macs=82944/82944 cycles load=717 run=4909 read=1283 errors=0 PASS
+RESULT R08 out_words=85/85 psum=253/253 gated=9292/9292 macs=15180/15180 cycles load=418 run=6030 read=379 errors=0 PASS
+RESULT L1 out_words=131/131 psum=784/784 gated=28704/28704 macs=56448/56448 cycles load=2434 run=4319 read=984 errors=0 PASS
+RESULT R30 out_words=221/221 psum=672/672 gated=6321/6321 macs=21504/21504 cycles load=3269 run=4137 read=992 errors=0 PASS
+RESULT R13 out_words=13/13 psum=38/38 gated=3363/3363 macs=5472/5472 cycles load=292 run=7693 read=75 errors=0 PASS
+RESULT R12 out_words=119/119 psum=924/924 gated=40250/40250 macs=44352/44352 cycles load=1400 run=4392 read=1096 errors=0 PASS
+RESULT R09 out_words=576/576 psum=1728/1728 gated=0/0 macs=34560/34560 cycles load=1118 run=2423 read=2506 errors=0 PASS
+RESULT R14 out_words=3/3 psum=224/224 gated=30268/30268 macs=33600/33600 cycles load=2751 run=5535 read=246 errors=0 PASS
+RESULT R31 out_words=19/19 psum=144/144 gated=23400/23400 macs=25920/25920 cycles load=2627 run=5319 read=189 errors=0 PASS
+RESULT R26 out_words=7/7 psum=588/588 gated=50960/50960 macs=84672/84672 cycles load=764 run=5807 read=613 errors=0 PASS
+RESULT R24 out_words=128/128 psum=384/384 gated=0/0 macs=43008/43008 cycles load=2764 run=7404 read=566 errors=0 PASS
+RESULT R06 out_words=74/74 psum=220/220 gated=0/0 macs=10560/10560 cycles load=5342 run=4289 read=337 errors=0 PASS
+RESULT R23 out_words=95/95 psum=550/550 gated=95100/95100 macs=105600/105600 cycles load=2598 run=6573 read=681 errors=0 PASS
+RESULT R37 out_words=88/88 psum=264/264 gated=0/0 macs=12672/12672 cycles load=317 run=10385 read=392 errors=0 PASS
+RESULT R38 out_words=171/171 psum=512/512 gated=0/0 macs=27648/27648 cycles load=4761 run=7185 read=777 errors=0 PASS
+RESULT R25 out_words=308/308 psum=1848/1848 gated=26184/26184 macs=88704/88704 cycles load=2566 run=11063 read=2267 errors=0 PASS
+RESULT R11 out_words=130/130 psum=756/756 gated=131592/131592 macs=217728/217728 cycles load=6481 run=9281 read=945 errors=0 PASS
+RESULT R32 out_words=38/38 psum=240/240 gated=0/0 macs=69120/69120 cycles load=7441 run=8522 read=306 errors=0 PASS
+RESULT R22 out_words=42/42 psum=4032/4032 gated=0/0 macs=258048/258048 cycles load=4095 run=8935 read=4106 errors=0 PASS
+RESULT R20 out_words=312/312 psum=1900/1900 gated=48108/48108 macs=79800/79800 cycles load=2421 run=11280 read=2356 errors=0 PASS
+RESULT R03 out_words=879/879 psum=5376/5376 gated=190848/190848 macs=215040/215040 cycles load=1209 run=10911 read=6570 errors=0 PASS
+RESULT R27 out_words=61/61 psum=352/352 gated=22528/22528 macs=38016/38016 cycles load=2745 run=16246 read=444 errors=0 PASS
+RESULT R01 out_words=864/864 psum=2592/2592 gated=141672/141672 macs=155520/155520 cycles load=998 run=15017 read=3766 errors=0 PASS
+RESULT R29 out_words=468/468 psum=2880/2880 gated=155616/155616 macs=172800/172800 cycles load=2399 run=13004 read=3520 errors=0 PASS
+RESULT R18 out_words=763/763 psum=2288/2288 gated=0/0 macs=164736/164736 cycles load=2666 run=16375 read=3322 errors=0 PASS
+RESULT R21 out_words=1320/1320 psum=3960/3960 gated=357732/357732 macs=396000/396000 cycles load=1499 run=17008 read=5724 errors=0 PASS
+RESULT R15 out_words=33/33 psum=3168/3168 gated=0/0 macs=1140480/1140480 cycles load=5822 run=33253 read=3229 errors=0 PASS
+RESULT R16 out_words=163/163 psum=5120/5120 gated=136768/136768 macs=460800/460800 cycles load=2504 run=34342 read=5346 errors=0 PASS

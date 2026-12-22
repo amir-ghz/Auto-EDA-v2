@@ -15,3 +15,5 @@
 2026-12-22T10:28:52-05:00 | decision | host computes derived config (strides, counts, ID tables) -> no dividers/multipliers in controller; mirrors Eyeriss scan-chain config
 2026-12-22T10:28:52-05:00 | decision | physical: PE macro metal1-5, power pins metal5; chip connects with metal6 straps; first die ~2.8x2.8 mm
 2026-12-22T10:28:53-05:00 | stage_end | spec.md, targets.json written; gate pre-approved by human (no wait)
+2026-12-22T10:30:28-05:00 | decision | revisit from stage 02: added register 0x012 IFM_K_STRIDE=q*H*W so the ifmap sender needs no multiplier (spec.md 4.7)
+2026-12-22T10:33:42-05:00 | fix | ID-table addresses 0x100+3i+g overlapped row-ID range 0x200 (i up to 167 -> 0x2F7); moved to col 0x400+256g+i, row 0x200+16g+r (spec.md 4.7)

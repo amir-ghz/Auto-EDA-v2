@@ -153,8 +153,9 @@ Mux over the 14 row-0 PE `pout` ports, column selected by the psum writer (order
 | 0x00F | PS_MG_STRIDE | 16 | p·E·F |
 | 0x010 | PS_ET_STRIDE | 16 | Et·F |
 | 0x011 | FILT_N | 16 | filter values per pass = ROWS_ACT·NF |
-| 0x100+3·i+g | ID | 4/6 | i = r·14+j, g = 0 filter,1 ifmap,2 psum: col_id |
-| 0x200+3·r+g | ID | 4 | row_id of row r for GIN g |
+| 0x012 | IFM_K_STRIDE | 16 | q·H·W (stride between stacked channel groups) |
+| 0x200+16·g+r | ID | 4 | row_id of row r for GIN g (g = 0 filter, 1 ifmap, 2 psum) |
+| 0x400+256·g+i | ID | 6 | col_id of PE i = r·14+j for GIN g |
 
 - Host computes all derived values (no dividers or multipliers in the controller).
   **[choice]** Eyeriss is also configured per layer by a host through a scan chain.

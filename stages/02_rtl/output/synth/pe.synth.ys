@@ -1,0 +1,14 @@
+read_liberty -lib /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/fakeram45_256x16.lib
+read_liberty -lib /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/fakeram45_512x64.lib
+read_verilog -defer /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/cfg_regs.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/ctrl.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/eyeriss_top.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/eyr_fifo.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/filt_loader.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/gin.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/glb.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/gon.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/ifm_sender.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/pe_array.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/pe.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/psum_rd.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/psum_wr.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/readout.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/rlc_dec.v /home/user/amir/Auto-EDA-v2/stages/02_rtl/output/rtl/rlc_enc.v 
+hierarchy -check -top pe
+
+proc
+tee -o /home/user/amir/Auto-EDA-v2/work/synth/pe/latch_check.txt select -list t:$dlatch t:$adlatch t:$dlatchsr
+synth -top pe -flatten
+tee -o /home/user/amir/Auto-EDA-v2/work/synth/pe/latch_check_after.txt select -list t:$*latch*
+dfflibmap -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+opt_clean
+tee -o /home/user/amir/Auto-EDA-v2/work/synth/pe/stat.txt stat -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/fakeram45_256x16.lib -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/fakeram45_512x64.lib
+write_verilog -noattr /home/user/amir/Auto-EDA-v2/work/synth/pe/netlist.v

@@ -1,0 +1,53 @@
+
+26. Printing statistics.
+
+=== eyeriss_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    34399        - wires
+    58496        - wire bits
+     1570        - public wires
+    25529        - public wire bits
+       12        - ports
+      180        - port bits
+    37569  5.3E+05 cells
+       54        -   $scopeinfo
+      609  647.976   AND2_X1
+       77   102.41   AND3_X1
+       66  105.336   AND4_X1
+      597   794.01   AOI211_X1
+     1488 1.58E+03   AOI21_X1
+      316  504.336   AOI221_X1
+       23   48.944   AOI222_X1
+      382   508.06   AOI22_X1
+     6118 2.77E+04   DFF_X1
+     6822 3.63E+03   INV_X1
+     4902 9.13E+03   MUX2_X1
+     2163 1.73E+03   NAND2_X1
+      557  592.648   NAND3_X1
+      241   320.53   NAND4_X1
+     2157 1.72E+03   NOR2_X1
+      307  326.648   NOR3_X1
+      394   524.02   NOR4_X1
+      274   364.42   OAI211_X1
+     3420  3638.88   OAI21_X1
+      420   670.32   OAI221_X1
+       82  174.496   OAI222_X1
+     3467  4611.11   OAI22_X1
+        1    1.862   OAI33_X1
+      203  215.992   OR2_X1
+       51    67.83   OR3_X1
+       49   78.204   OR4_X1
+     1351 2.16E+03   XNOR2_X1
+      783 1.25E+03   XOR2_X1
+       27 4.67E+05   fakeram45_512x64
+      168        -   pe
+
+   Area for cell type $scopeinfo is unknown!
+   Area for cell type \pe is unknown!
+
+   Chip area for module '\eyeriss_top': 530295.738000
+     of which used for sequential elements: 27665.596000 (5.22%)
+
