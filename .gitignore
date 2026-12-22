@@ -1,0 +1,9 @@
+work/
+*.odb
+*.def
+*.spef
+*.vcd
+*.vvp
+__pycache__/
+*.pyc
+.DS_Store

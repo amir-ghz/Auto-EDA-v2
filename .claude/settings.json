@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//home/user/amir/Auto-EDA/**)",
+      "Read(//home/user/amir/research/**)",
+      "Edit(//home/user/amir/Auto-EDA/**)",
+      "Edit(//home/user/amir/research/**)"
+    ]
+  }
+}
