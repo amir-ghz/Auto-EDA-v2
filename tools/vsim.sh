@@ -3,7 +3,7 @@
 # tools/vsim.sh build            -> work/sim/vl/Vtb_top
 # tools/vsim.sh run <L> [seed]   -> work/sim/vl_<L>_s<seed>.log, prints RESULT line
 set -euo pipefail
-root="$(cd "$(dirname "$0")/.." && pwd)"; B=/home/user/eda/oss-cad-suite/bin
+root="$(cd "$(dirname "$0")/.." && pwd)"; B="${OSS_CAD:-$HOME/eda/oss-cad-suite}/bin"
 o="$root/stages/02_rtl/output"; w="$root/work/sim"
 if [ "$1" = build ]; then
   rm -rf "$w/vl"; mkdir -p "$w/vl"

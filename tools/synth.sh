@@ -21,5 +21,5 @@ opt_clean
 tee -o $w/stat.txt stat -liberty $P/lib/NangateOpenCellLibrary_typical.lib -liberty $P/lib/fakeram45_256x16.lib -liberty $P/lib/fakeram45_512x64.lib
 write_verilog -noattr $w/netlist.v
 YS
-apptainer exec /home/user/eda/orfs.sif yosys -q -l "$w/synth.log" "$w/synth.ys" > /dev/null
+apptainer exec "${ORFS_SIF:-$HOME/eda/orfs.sif}" yosys -q -l "$w/synth.log" "$w/synth.ys" > /dev/null
 grep -E "Chip area|cells$|DFF|fakeram" "$w/stat.txt" | head -20

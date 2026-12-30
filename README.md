@@ -17,6 +17,11 @@ This README is the full story: what v1 was, why I tried v2, how the folder is bu
 hour by hour, what the chip looks like, how I checked it, and what the comparison taught me,
 including two mistakes it exposed in v1.
 
+<p align="center">
+  <img src="stages/05_signoff/output/die.png" width="720" alt="Routed Eyeriss replica, 2.48 x 2.48 mm, 45 nm">
+</p>
+<p align="center"><em>The chip v2 built: 168 processing elements and a 108 KB global buffer, routed on a 2.48 × 2.48 mm, 45 nm die with open-source tools. 0 design-rule violations, 0 electrical violations, timing met at 200 MHz.</em></p>
+
 ---
 
 ## Contents
@@ -578,6 +583,13 @@ caught a gate-count error that had made v1 look better than it was, and I correc
 ## 15. Reproduce it
 
 The tools live in a container; paths are in [`_config/toolchain.md`](_config/toolchain.md).
+
+The layout configs and run logs keep the absolute paths of the original run, with the home folder
+shown as `/home/user`. To rebuild from a clone, point them at your copy first:
+
+```bash
+grep -rl /home/user/amir/Auto-EDA-v2 stages | xargs sed -i "s|/home/user/amir/Auto-EDA-v2|$PWD|g"
+```
 
 ```bash
 # RTL: all 50 bit-exact tests in parallel, about 3 minutes

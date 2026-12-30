@@ -3,7 +3,7 @@
 # L1-L3, D1-D3 and 40 random layers (Verilator). Summary in work/sim/regress.txt
 set -uo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
-PY=/home/user/anaconda3/envs/isca/bin/python; V=work/sim/vec; M=stages/02_rtl/output/model
+PY="${PY:-python3}"; V=work/sim/vec; M=stages/02_rtl/output/model
 mkdir -p $V
 $PY $M/eyeriss_model.py all --out $V --seed 1 > /dev/null
 $PY - <<'P'
